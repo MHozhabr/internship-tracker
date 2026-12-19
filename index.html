@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Internship Tracker</h1>
+    <p class="subtitle">Demo data only. Your changes are saved in this browser.</p>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="toolbar">
+    <input type="search" id="search" placeholder="Search company or role">
+    <select id="filter">
+      <option value="all">All statuses</option>
+      <option>To prepare</option>
+      <option>Applied</option>
+      <option>Interview</option>
+      <option>Offer</option>
+      <option>Rejected</option>
+      <option>Skipped</option>
+    </select>
+    <button id="exportBtn" type="button">Export CSV</button>
+    <button id="resetBtn" type="button">Reset demo data</button>
+  </section>
+
+  <main>
+    <form id="form">
+      <h2 id="formTitle">Add application</h2>
+      <input type="hidden" id="editId">
+      <label>Company <input id="company" required placeholder="Example Oy"></label>
+      <label>Role <input id="role" required placeholder="Supply Chain Trainee"></label>
+      <label>Location <input id="location" placeholder="Helsinki"></label>
+      <label>Deadline <input id="deadline" type="date"></label>
+      <label>Applied date <input id="applied" type="date"></label>
+      <label>Status
+        <select id="status">
+          <option>To prepare</option>
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Offer</option>
+          <option>Rejected</option>
+          <option>Skipped</option>
+        </select>
+      </label>
+      <label>Salary <input id="salary" placeholder="2400 EUR / month"></label>
+      <label>Notes <textarea id="notes" rows="3" placeholder="What to remember about this one"></textarea></label>
+      <div class="formButtons">
+        <button type="submit" id="saveBtn">Add</button>
+        <button type="button" id="cancelBtn" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <section>
+      <h2>Applications</h2>
+      <div id="list"></div>
+      <p id="empty" hidden>No applications match your search.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Learning project built with HTML, CSS and vanilla JavaScript.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
